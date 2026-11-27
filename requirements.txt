@@ -1,0 +1,13 @@
+# Pin ranges loosely; run `pip freeze > requirements.lock` once it works for you.
+fastapi>=0.115
+uvicorn[standard]>=0.32
+python-dotenv>=1.0
+
+# Microsoft Bot Framework (Teams). `botbuilder-integration-aiohttp` provides CloudAdapter
+# and was MISSING from the original guide's requirements.
+botbuilder-core>=4.16
+botbuilder-schema>=4.16
+botbuilder-integration-aiohttp>=4.16
+
+# OpenAI Agents SDK (used with Gemini through its OpenAI-compatible endpoint)
+openai-agents>=0.26

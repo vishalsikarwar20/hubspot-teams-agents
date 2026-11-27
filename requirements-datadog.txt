@@ -1,0 +1,3 @@
+# Optional: Datadog LLM Observability. Kept separate so the bot installs and runs without it.
+#   pip install -r requirements-datadog.txt
+ddtrace>=4.0
