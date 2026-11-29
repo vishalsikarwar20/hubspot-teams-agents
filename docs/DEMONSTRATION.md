@@ -57,26 +57,20 @@ instruction, and the user's saved notes block, injected as data:
 
 ![Trace input: orchestrator system prompt](screenshots/04-agent-trace-system-prompt.png)
 
-A later span shows the model's actual function call — `lookup_crm` invoked with the user's
-question as its argument, which is then what triggers the CRM Reader sub-agent and, in turn,
-HubSpot's `hubspot-search-objects` tool:
-
-![Trace: tool call arguments](screenshots/05-agent-trace-tool-call.png)
-
 ## 4. Azure Bot Web Chat
 
 Before testing inside Teams, the same flow was exercised through Azure Bot's built-in **Test in
 Web Chat**, which talks to the deployed `/api/messages` endpoint exactly like Teams would. The
 bot greets with its help text (`HELP` in `app/bot.py`) and accepts the test query:
 
-![Web Chat: help text + query sent](screenshots/06-teams-webchat-start.png)
-![Web Chat: same conversation, menu collapsed](screenshots/07-teams-webchat-collapsed.png)
+![Web Chat help text and submitted query with the Azure menu expanded](screenshots/05-teams-webchat-start.png)
+![Web Chat help text and submitted query with the Azure menu collapsed](screenshots/06-teams-webchat-collapsed.png)
 
 ...and returns the CRM Reader's answer, listing the contacts the HubSpot test account actually
 holds, with HubSpot record IDs attached (needed later if a write is proposed against one of
 these records):
 
-![Web Chat: contact list result](screenshots/08-teams-webchat-result.png)
+![Web Chat: contact list result](screenshots/07-teams-webchat-result.png)
 
 ## 5. Datadog LLM Observability / APM
 
@@ -85,8 +79,9 @@ Datadog as a standard APM service, `hubspot-teams-bot`, reporting healthy with i
 calls broken out — the Bot Framework conversation POST, and the OAuth token exchange with
 Microsoft Entra ID that authenticates it:
 
-![Datadog APM: service health + outbound requests](screenshots/09-datadog-apm-health.png)
-![Datadog APM: traces list](screenshots/10-datadog-apm-traces.png)
+![Datadog APM service health and outbound resource metrics](screenshots/08-datadog-apm-health.png)
+![Datadog APM outbound traces by resource and destination](screenshots/09-datadog-apm-outbound-traces.png)
+![Datadog APM outbound trace durations and HTTP status codes](screenshots/10-datadog-apm-traces.png)
 
 The service map draws the same dependency graph Datadog inferred automatically — one node,
 two downstream dependencies — and each node's hover panel gives per-dependency traffic share,
