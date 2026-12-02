@@ -1,4 +1,5 @@
 # HubSpot × Teams multi-agent bot (Gemini + OpenAI Agents SDK)
+[![M8ven Score](https://m8ven.ai/badge/mcp/vishalsikarwar20-hubspot-teams-agents-wgpcwy?v=0cd7ae030ef07aac093640e8b463478e)](https://m8ven.ai/mcp/vishalsikarwar20-hubspot-teams-agents-wgpcwy?s=readme)
 
 📸 [**Working demo with screenshots**](docs/DEMONSTRATION.md) — HubSpot, agent traces, Teams Web Chat, Datadog.
 
